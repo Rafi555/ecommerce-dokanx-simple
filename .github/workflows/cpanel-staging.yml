@@ -1,0 +1,89 @@
+name: Zymerce cPanel staging deployment
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zymerce-cpanel-staging
+  cancel-in-progress: false
+
+jobs:
+  test-build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_ENV: production
+      DATA_DRIVER: mysql
+      PUBLIC_BASE_URL: https://ecommerce.easysoft.agency
+      COMMERCE_DEMO_ACCESS: disabled
+      INTEGRATIONS_MODE: disabled
+      INTEGRATIONS_TEST_ACCESS: disabled
+      META_WEBHOOK_INGEST_ENABLED: 'false'
+      SSLC_IPN_ENABLED: 'false'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - name: Reject accidentally tracked private files
+        shell: bash
+        run: |
+          node scripts/check-repository-safety.mjs
+      - name: Install exact dependencies
+        run: npm ci
+      - name: Test
+        run: npm test
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build Linux standalone
+        run: npm run build
+      - name: Assemble isolated FTP payload
+        run: node scripts/prepare-cpanel-deploy.mjs
+      - name: Verify deploy payload
+        run: node scripts/prepare-cpanel-deploy.mjs --verify-only
+      - name: Upload deployment artifact for recovery
+        uses: actions/upload-artifact@v4
+        with:
+          name: zymerce-cpanel-${{ github.sha }}
+          path: .cpanel-deploy/
+          include-hidden-files: true
+          retention-days: 7
+      - name: Sync staging files by secure FTPS
+        # Deployment is blocked until the FTP home is verified to be the ecommerce app root.
+        if: ${{ vars.ZYM_DEPLOY_TARGET_VERIFIED == 'true' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.ZYM_FTP_SERVER }}
+          username: ${{ secrets.ZYM_FTP_USERNAME }}
+          password: ${{ secrets.ZYM_FTP_PASSWORD }}
+          port: 21
+          protocol: ftps
+          security: strict
+          local-dir: ./.cpanel-deploy/
+          server-dir: ./
+          state-name: .zymerce-staging-ftp-sync.json
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.env
+            **/.env.*
+            **/data/**
+            **/uploads/**
+            **/media/**
+            **/receipts/**
+            **/backups/**
+            **/logs/**
+            **/*.sqlite
+            **/*.db
+          log-level: standard
