@@ -8,11 +8,18 @@ const payload=path.join(root,'.cpanel-deploy');
 const verifyOnly=process.argv.includes('--verify-only');
 const failed=message=>{console.error('Deployment packaging failed:',message);process.exit(1)};
 const exists=file=>fs.existsSync(file);
-const privatePath=/(^|[\/])(?:\.env(?:\.[^\/]*)?|data|uploads|media|receipts|backups|logs)(?:[\/]|$)/i;
+const privatePath=rel=>{
+  const normalized=rel.replaceAll('\\','/');
+  const segments=normalized.split('/');
+  return segments.some(x=>/^\.env(?:\..+)?$/i.test(x)&&x!=='.env.example')
+    || /^(?:data|uploads|media|receipts|backups|logs)\//i.test(normalized)
+    || /^public\/(?:uploads|receipts|backups|logs)\//i.test(normalized)
+    || segments.includes('.zymerce-backups');
+};
 function inspectTree(dir){
   for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
     const full=path.join(dir,entry.name);
-    if(privatePath.test(path.relative(payload,full)))failed('Private path inside deployment: '+full);
+    if(privatePath(path.relative(payload,full)))failed('Private path inside deployment: '+full);
     if(entry.isDirectory())inspectTree(full);
     else if(entry.isSymbolicLink())failed('Symlink inside FTP payload: '+full);
   }
@@ -33,7 +40,7 @@ if(verifyOnly){if(!exists(payload))failed('Payload missing. Run without --verify
 if(!exists(path.join(standalone,'server.js')))failed('Run npm run build on Linux first (.next/standalone/server.js missing).');
 if(!exists(path.join(root,'.next','static')))failed('Static build assets missing.');
 if(exists(payload))fs.rmSync(payload,{recursive:true,force:true});
-fs.cpSync(standalone,payload,{recursive:true,dereference:true,filter:source=>!privatePath.test(path.relative(standalone,source))});
+fs.cpSync(standalone,payload,{recursive:true,dereference:true,filter:source=>!privatePath(path.relative(standalone,source))});
 fs.mkdirSync(path.join(payload,'.next'),{recursive:true});
 fs.cpSync(path.join(root,'.next','static'),path.join(payload,'.next','static'),{recursive:true,dereference:true});
 if(exists(path.join(root,'public')))fs.cpSync(path.join(root,'public'),path.join(payload,'public'),{recursive:true,dereference:true});

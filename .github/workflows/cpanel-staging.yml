@@ -80,7 +80,6 @@ jobs:
             **/.env.*
             **/data/**
             **/uploads/**
-            **/media/**
             **/receipts/**
             **/backups/**
             **/logs/**

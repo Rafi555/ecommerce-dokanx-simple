@@ -13,3 +13,16 @@ data/
 # All runtime provider state and private secrets must remain local
 .env.local
 .env.*.local
+
+# GitHub Actions/cPanel generated deployment payload
+.cpanel-deploy/
+
+# Deployment credentials and private key material
+*.pem
+*.p12
+*.pfx
+*.key
+
+
+# Local patch snapshots must not enter Git history
+.zymerce-backups/
