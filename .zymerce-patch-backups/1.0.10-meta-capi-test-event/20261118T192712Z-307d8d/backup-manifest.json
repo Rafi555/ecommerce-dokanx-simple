@@ -1,0 +1,17 @@
+{
+  "patch_version": "1.0.10-meta-capi-test-event",
+  "files": {
+    "src/app/api/storefronts/tracking/verify/route.ts": {
+      "original_sha256": "500dca9795f0dd409158f75a15230620b4a820cd9df4d3823f74ba4146195043",
+      "patched_sha256": "84ad4b8b30983f4e4b9dd272c8e36301690b2aed3c7f7ab456b6cda1e5e4b617"
+    },
+    "src/components/storefront/StorefrontManager.tsx": {
+      "original_sha256": "61145adf2647e7eee470711fce5d3363e996762dc7f001c391c18a793e7f25c5",
+      "patched_sha256": "09d60dbb872c90c807866e75100ce88d55e07d1a0ff8bc8a08ad490dbc06d189"
+    },
+    "tests/meta-diagnostic.test.mjs": {
+      "original_sha256": null,
+      "patched_sha256": "c1d377c012644ae75f5b72eac3c1f52a9deb8f1ace04f7ad468b2274a7fe9576"
+    }
+  }
+}

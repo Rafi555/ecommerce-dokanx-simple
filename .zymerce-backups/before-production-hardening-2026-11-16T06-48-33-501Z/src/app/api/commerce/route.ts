@@ -1,0 +1,9 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {getCommerce,mutateCommerce} from '@/commerce/storage';
+import {CommerceError} from '@/commerce/engine';
+export const runtime='nodejs';export const dynamic='force-dynamic';
+/** Milestone 2 JSON development adapter. Never expose unauthenticated mutation API on public deployment. */
+function guard(req:NextRequest){if(process.env.COMMERCE_DEMO_ACCESS!=='enabled')throw new CommerceError('Demo commerce API disabled. Set COMMERCE_DEMO_ACCESS=enabled for local development only.',403);if(process.env.NODE_ENV==='production')throw new CommerceError('Production mutation requires authentication and MySQL adapter (Milestone 3)',403);const origin=req.headers.get('origin');if(origin&&new URL(origin).host!==req.headers.get('host'))throw new CommerceError('Cross-origin request rejected',403)}
+export async function GET(req:NextRequest){try{guard(req);return NextResponse.json({ok:true,db:await getCommerce()},{headers:{'Cache-Control':'no-store'}})}catch(err){return error(err)}}
+export async function POST(req:NextRequest){try{guard(req);const length=Number(req.headers.get('content-length')||0);if(length>100000)throw new CommerceError('Request body too large',413);const action=await req.json();const result=await mutateCommerce(action);return NextResponse.json({ok:true,...result},{headers:{'Cache-Control':'no-store'}})}catch(err){return error(err)}}
+function error(err:unknown){const known=err instanceof CommerceError;return NextResponse.json({ok:false,error:known?err.message:'Unexpected storage failure'},{status:known?err.status:500})}

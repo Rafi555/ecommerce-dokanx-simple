@@ -1,0 +1,29 @@
+{
+  "patch_version": "1.0.6-m5-products-stock-ui",
+  "files": {
+    "src/commerce/engine.ts": {
+      "original_sha256": "f910e4caff9a88a2e76fd3bfeec30acca69ec90655015dbd1f9f64a3ec4a9fd6",
+      "patched_sha256": "07bc29af954d460d33da862ec84f8e3a8482eb2d296d6f27040a68e40157637e"
+    },
+    "src/commerce/model.ts": {
+      "original_sha256": "6fdeeb4cb6c718ec532088a9a81c89ac140d54f87f4adafa5263f703bb420bcc",
+      "patched_sha256": "46b3794c42bde68a1888315bd0017a9b4bfbde98422886b073238f049f3f4fef"
+    },
+    "src/components/commerce/CommerceScreens.tsx": {
+      "original_sha256": "a37f1dc4bdcf9fafb4bbc10136a8496d2cb0a4d87c7193b259e10e93ae2fc669",
+      "patched_sha256": "264b06fc5228ecb568add843efc59f9fcc7a4d09354043c3560c93dcb25b0e9c"
+    },
+    "src/components/commerce/ProductsStock.tsx": {
+      "original_sha256": null,
+      "patched_sha256": "f2cc3ef1b656552bc0ffc185e1b2ef457b8ffaae5cde2d316828bd433f7ca2af"
+    },
+    "src/components/commerce/products-stock.css": {
+      "original_sha256": null,
+      "patched_sha256": "6e0d2561ae68e85b39925f83f326a6dec3c27b4db75cfeda7b6f2a23a5b81d2e"
+    },
+    "tests/commerce-domain.test.mjs": {
+      "original_sha256": "3cad3d2fe08f2ff2119a6ef189928ff972bff7f1fde223ac9436b8475ee68411",
+      "patched_sha256": "347e29140a98d080df7bf5732f1022318020c5894dbf7f224baa6ccd0b4d3497"
+    }
+  }
+}

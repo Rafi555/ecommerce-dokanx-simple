@@ -1,0 +1,29 @@
+{
+  "patch_version": "1.0.7-m6-accounting-reports",
+  "files": {
+    "src/commerce/finance.ts": {
+      "original_sha256": "af0af79c016c9b01c5a8b7f21b0c7a7df4b4e732f251fcfa1f885dbf3ff9d7e2",
+      "patched_sha256": "8bf4237ecd3d07c3c5080befbbbf43f25f5e84949977f12a05b134dff6c435a7"
+    },
+    "src/commerce/engine.ts": {
+      "original_sha256": "07bc29af954d460d33da862ec84f8e3a8482eb2d296d6f27040a68e40157637e",
+      "patched_sha256": "810969ae9511459908154aba3b1b3de477cde449733da1e63cd90fb7a485110f"
+    },
+    "src/components/commerce/FinanceScreens.tsx": {
+      "original_sha256": "0135a578cf960356482c4b32aaac2f2ea75384014c6e4ed741195f2a7bac3535",
+      "patched_sha256": "66dbad091faa5cf7638734474c2ceff7ed1b9678772d236f51d0cea839b55561"
+    },
+    "src/app/api/commerce/route.ts": {
+      "original_sha256": "ec7920de0492cb08ef9c97781593a1c57fda95422e98457a1b8c72679d836f8a",
+      "patched_sha256": "e839e97d124e0ce1fe669a49fbbfde22a02198eae3e9e42a14442041151a5787"
+    },
+    "src/components/commerce/accounting-v2.css": {
+      "original_sha256": null,
+      "patched_sha256": "80fc8978e29964c5bc9aa261b4b9cc1b3628f4ced3e5167a8c288eeb45fe0616"
+    },
+    "tests/accounting-v2.test.mjs": {
+      "original_sha256": null,
+      "patched_sha256": "46da045d7bbde1ec2d7a37073643b72d901bbecb0f613cb71b9a9560c31a4d8e"
+    }
+  }
+}

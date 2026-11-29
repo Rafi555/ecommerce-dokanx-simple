@@ -1,0 +1,39 @@
+{
+  "name": "zymerce-simple-v1",
+  "version": "1.0.0-m5-orders-v3",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "sms:worker": "node scripts/sms-worker.mjs",
+    "auth:generate": "node scripts/create-owner-credentials.mjs",
+    "db:import": "node scripts/import-json-to-mysql.mjs"
+  },
+  "dependencies": {
+    "next": "15.5.29",
+    "react": "19.1.7",
+    "react-dom": "19.1.7",
+    "lucide-react": "^0.468.0",
+    "@radix-ui/react-slot": "^1.1.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.6.0",
+    "mysql2": "^3.15.3",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^3.4.17",
+    "postcss": "^8.4.49",
+    "autoprefixer": "^10.4.20"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

@@ -1,0 +1,3 @@
+import {NextRequest,NextResponse} from 'next/server';import {getCommerce} from '@/commerce/storage';import {quoteOrder} from '@/server/checkout-quote';
+export const runtime='nodejs';export const dynamic='force-dynamic';
+export async function POST(req:NextRequest){try{if(Number(req.headers.get('content-length')||0)>12000)throw Error('Cart too large');const b=await req.json();const quote=quoteOrder(await getCommerce(),{items:b.items,couponCode:b.couponCode,division:b.division,district:b.district});return NextResponse.json({ok:true,quote},{headers:{'Cache-Control':'no-store'}})}catch(e){return NextResponse.json({ok:false,error:e instanceof Error?e.message:'Quote failed'},{status:400})}}

@@ -1,0 +1,21 @@
+{
+  "patch_version": "1.0.1-m5-orders-v3-return-hardening",
+  "files": {
+    "src/commerce/engine.ts": {
+      "original_sha256": "7173b6b119315525929c057d999de45a71ae9597dfe52f0633917b87ba8dab10",
+      "patched_sha256": "b0fa3e7e3810fb7f19c30182e46ef82cccf15f61c1d4414179b1d06f3d1e2be3"
+    },
+    "src/app/api/integration-workflows/route.ts": {
+      "original_sha256": "39f8cfffbb1278de9e0e442934210b5e1df86bdcb84e30bb88d8d0260d4efddc",
+      "patched_sha256": "3d00924772c2aabbc4fc8a4c5e8b1a16fcdcfb1e1a369e70a7627da6438ccee7"
+    },
+    "tests/courier-return-request.test.mjs": {
+      "original_sha256": "00e6ca341ef45ad1354fb2a4715e008d42913ccbd98d322d98ce70db84bf81ed",
+      "patched_sha256": "9d3a2874268d5596fc89521ac7144368a262d34324ed2b16940477d2aa6d3b43"
+    },
+    "tests/orders-restore-steadfast.test.mjs": {
+      "original_sha256": "9dc98c70bf4d097af792ba362e499918aeae9b0d65fc1d6161bcdc587c8e2359",
+      "patched_sha256": "cdc22a84c59d49348e0ba44bf98a67380c373b7dd3156d9d91bd5e1b5dcb7218"
+    }
+  }
+}

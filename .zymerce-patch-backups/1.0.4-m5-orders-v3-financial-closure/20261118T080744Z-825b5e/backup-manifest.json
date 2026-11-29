@@ -1,0 +1,25 @@
+{
+  "patch_version": "1.0.4-m5-orders-v3-financial-closure",
+  "files": {
+    "src/commerce/engine.ts": {
+      "original_sha256": "0117204ff8ede00c6c4d3d8b96931c4e86f2983990d2151c4fc0b94058ec65db",
+      "patched_sha256": "f910e4caff9a88a2e76fd3bfeec30acca69ec90655015dbd1f9f64a3ec4a9fd6"
+    },
+    "src/commerce/finance.ts": {
+      "original_sha256": "7c5cede411b1374ac34d0d4cc2e952455c75af86f74b1b9af8c169016a1bd2c6",
+      "patched_sha256": "af0af79c016c9b01c5a8b7f21b0c7a7df4b4e732f251fcfa1f885dbf3ff9d7e2"
+    },
+    "src/components/commerce/OrdersV3.tsx": {
+      "original_sha256": "46b7d83f2df73c7e0f3c2408ae5337219feed06607cd5bc6bd445e1e491240b4",
+      "patched_sha256": "6f308cdddf90f1cb48dc99bdf96e25afa1074bd9f359136639714891cd33e083"
+    },
+    "src/components/commerce/orders-v3.css": {
+      "original_sha256": "6e4c862d62d7a790e82a1e4a681dcdd0f06a606d8d7adedc7c4c4cca7e54a48c",
+      "patched_sha256": "e5724f54ccc54529d66a8e73748894de3216e49141a17a4b9843786d5367413d"
+    },
+    "tests/commerce-domain.test.mjs": {
+      "original_sha256": "5bdda43ea1dd6ce084805de6dda94e88ed4cb1c4b6939a7ee8ebe4e7d0fd35d5",
+      "patched_sha256": "3cad3d2fe08f2ff2119a6ef189928ff972bff7f1fde223ac9436b8475ee68411"
+    }
+  }
+}

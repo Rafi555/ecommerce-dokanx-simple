@@ -1,0 +1,107 @@
+import type {CommerceDB,OrderRecord} from './model';
+import {CommerceError} from './engine';
+
+/** All amounts are integer poisha. Finance data is in the SAME atomic JSON document as orders. */
+export type Collection={id:string;orderId:string;amount:number;method:'cash'|'bank'|'bkash'|'nagad'|'sslcommerz'|'other';at:string;memo:string};
+export type Expense={id:string;category:'advertising'|'packaging'|'rent'|'salary'|'utilities'|'other';amount:number;date:string;description:string;orderId?:string};
+export type CourierCharge={id:string;orderId:string;deliveryFee:number;returnFee:number;otherFee:number;at:string;note:string};
+export type CourierSettlement={id:string;orderId:string;amount:number;method:string;reference:string;at:string};
+export type SupplierBill={id:string;supplier:string;amount:number;description:string;at:string};
+export type SupplierPayment={id:string;billId:string;amount:number;method:string;at:string};
+export type RefundPayment={id:string;returnId:string;orderId:string;amount:number;method:string;at:string};
+export type FinanceState={collections:Collection[];expenses:Expense[];courierCharges:CourierCharge[];courierSettlements:CourierSettlement[];supplierBills:SupplierBill[];supplierPayments:SupplierPayment[];refundPayments:RefundPayment[]};
+export function ensureFinance(db:CommerceDB):FinanceState {
+ if(!db.finance)db.finance={collections:[],expenses:[],courierCharges:[],courierSettlements:[],supplierBills:[],supplierPayments:[],refundPayments:[]};
+ db.finance.refundPayments??=[];return db.finance;
+}
+const bad=(message:string):never=>{throw new CommerceError(message)};
+const id=(db:CommerceDB,prefix:string)=>`${prefix}-${++db.sequence}`;
+const str=(v:unknown,max=200)=>typeof v==='string'?v.trim().slice(0,max):'';
+const money=(v:unknown,allowZero=false)=>{const n=Number(v);if(!Number.isSafeInteger(n)||n<0||(!allowZero&&n===0)||n>1_000_000_000_00)bad('Amount must be a positive integer in poisha');return n};
+const order=(db:CommerceDB,orderId:string)=>db.orders.find(o=>o.id===orderId)||bad('Order not found');
+const sum=(items:{amount:number}[])=>items.reduce((a,b)=>a+b.amount,0);
+const date=()=>new Date().toISOString();
+const deliveries=(db:CommerceDB,o:OrderRecord)=>o.status==='delivered'||(o.status==='returned'&&db.returns.some(r=>r.orderId===o.id&&r.wasDelivered===true));
+export function orderRefundAmount(db:CommerceDB,id:string){return db.returns.filter(r=>r.orderId===id).reduce((a,r)=>a+r.refund,0)}
+export function customerCollected(db:CommerceDB,o:OrderRecord){const f=ensureFinance(db);return o.paid+sum(f.collections.filter(x=>x.orderId===o.id))}
+export function courierNetDue(db:CommerceDB,o:OrderRecord){if(!deliveries(db,o)||!o.courier)return 0;const f=ensureFinance(db);const charges=f.courierCharges.filter(x=>x.orderId===o.id).reduce((a,x)=>a+x.deliveryFee+x.returnFee+x.otherFee,0);const deposited=sum(f.courierSettlements.filter(x=>x.orderId===o.id));return Math.max(0,o.cod-orderRefundAmount(db,o.id)-charges-deposited)}
+/**
+ * Processing financial commands requires no external HTTP calls. The enclosing commerce
+ * storage transaction clones the whole document, checks invariants and atomically renames.
+ */
+export function financeCommand(db:CommerceDB,type:string,p:Record<string,unknown>):unknown {
+ const f=ensureFinance(db),at=date();
+ switch(type){
+ case 'finance.collection':{
+   const o=order(db,str(p.orderId));if(o.status==='cancelled')bad('Cannot collect on cancelled order');
+   const amount = money(p.amount);
+const remaining = o.total
+  - customerCollected(db, o)
+  - orderRefundAmount(db, o.id);
+   
+   if(amount>remaining)bad('Collection exceeds outstanding customer balance');
+   const method=str(p.method) as Collection['method'];if(!['cash','bank','bkash','nagad','sslcommerz','other'].includes(method))bad('Invalid collection method');
+   const r:Collection={id:id(db,'COL'),orderId:o.id,amount,method,at,memo:str(p.memo)};f.collections.unshift(r);return r;
+ }
+ case 'finance.expense':{
+   const category=str(p.category) as Expense['category'];if(!['advertising','packaging','rent','salary','utilities','other'].includes(category))bad('Invalid expense category');
+   const orderId=str(p.orderId)||undefined;if(orderId)order(db,orderId);
+   const r:Expense={id:id(db,'EXP'),category,amount:money(p.amount),date:at,description:str(p.description,500),orderId};f.expenses.unshift(r);return r;
+ }
+ case 'courier.charge':{
+   const o=order(db,str(p.orderId));if(!o.courier||!['courier','delivered','returned'].includes(o.status))bad('Courier order required');
+   if(f.courierCharges.some(c=>c.orderId===o.id))bad('Courier charges already recorded; adjustments require a separate future workflow');
+   const deliveryFee=money(p.deliveryFee??0,true),returnFee=money(p.returnFee??0,true),otherFee=money(p.otherFee??0,true);
+   if(deliveryFee+returnFee+otherFee>o.cod)bad('Charges exceed COD; requires separate payable workflow');
+   const r:CourierCharge={id:id(db,'FEE'),orderId:o.id,deliveryFee,returnFee,otherFee,at,note:str(p.note)};f.courierCharges.unshift(r);return r;
+ }
+ case 'courier.settle':{
+   const o=order(db,str(p.orderId));if(!deliveries(db,o)||!o.courier)bad('Order must be delivered before COD settlement');
+   const amount=money(p.amount);if(amount>courierNetDue(db,o))bad('Settlement exceeds courier outstanding');
+   const reference=str(p.reference);if(reference&&f.courierSettlements.some(x=>x.reference===reference&&x.orderId===o.id))bad('Duplicate settlement reference');
+   const r:CourierSettlement={id:id(db,'SET'),orderId:o.id,amount,method:str(p.method)||'bank',reference,at};f.courierSettlements.unshift(r);return r;
+ }
+ case 'supplier.bill':{
+   const supplier=str(p.supplier);if(!supplier)bad('Supplier required');const r:SupplierBill={id:id(db,'BILL'),supplier,amount:money(p.amount),description:str(p.description),at};f.supplierBills.unshift(r);return r;
+ }
+ case 'supplier.payment':{
+   const bill=f.supplierBills.find(x=>x.id===str(p.billId))||bad('Supplier bill not found');const amount=money(p.amount);const prior=sum(f.supplierPayments.filter(x=>x.billId===bill.id));if(amount>bill.amount-prior)bad('Supplier payment exceeds remaining payable');
+   const r:SupplierPayment={id:id(db,'SPAY'),billId:bill.id,amount,method:str(p.method)||'bank',at};f.supplierPayments.unshift(r);return r;
+ }
+ case 'finance.refundPaid':{
+   const ret=db.returns.find(r=>r.id===str(p.returnId))||bad('Return not found');const amount=money(p.amount);const prior=sum(f.refundPayments.filter(r=>r.returnId===ret.id));if(amount>ret.refund-prior)bad('Refund payment exceeds refund authorized');
+   const r:RefundPayment={id:id(db,'RFP'),returnId:ret.id,orderId:ret.orderId,amount,method:str(p.method)||'cash',at};f.refundPayments.unshift(r);return r;
+ }
+ default:return undefined;
+ }
+}
+export type FinancialSummary={grossOrders:number;recognizedSales:number;returnedValue:number;productCost:number;grossContribution:number;advertising:number;packaging:number;otherExpense:number;courierCosts:number;estimatedContribution:number;customerOutstanding:number;courierOutstanding:number;supplierOutstanding:number;cashCollections:number;refundLiability:number;deliveredOrders:number;sourceOrders:number};
+/** Recognition rule for M3: only delivered/POS orders contribute to earned sales. Unsettled COD is a receivable, NOT cash. */
+export function financialSummary(db:CommerceDB):FinancialSummary{
+ const f=ensureFinance(db);let recognizedSales=0,returnedValue=0,productCost=0,courierOutstanding=0,customerOutstanding=0,deliveredOrders=0;
+ for(const o of db.orders){
+  if (o.status !== 'cancelled' && !o.courier) {
+  customerOutstanding += Math.max(
+    0,
+    o.total - customerCollected(db, o) - orderRefundAmount(db, o.id)
+  );
+}
+  
+  courierOutstanding+=courierNetDue(db,o);
+  if(!deliveries(db,o))continue;deliveredOrders++;
+  const ret=db.returns.filter(r=>r.orderId===o.id);const returnedQty=new Map<string,number>();
+  for(const r of ret)for(const item of r.items)if(item.restock)returnedQty.set(item.itemId,(returnedQty.get(item.itemId)||0)+item.quantity);
+  returnedValue+=ret.reduce((a,r)=>a+r.refund,0);
+  recognizedSales+=o.total-ret.reduce((a,r)=>a+r.refund,0);
+  for(const l of o.lines)productCost+=Math.max(0,l.quantity-(returnedQty.get(l.itemId)||0))*l.unitCost;
+ }
+ const advertising=f.expenses.filter(x=>x.category==='advertising').reduce((a,x)=>a+x.amount,0);
+ const packaging=f.expenses.filter(x=>x.category==='packaging').reduce((a,x)=>a+x.amount,0);
+ const otherExpense=f.expenses.filter(x=>!['advertising','packaging'].includes(x.category)).reduce((a,x)=>a+x.amount,0);
+ const courierCosts=f.courierCharges.reduce((a,x)=>a+x.deliveryFee+x.returnFee+x.otherFee,0);
+ const grossContribution=recognizedSales-productCost;
+ const cashCollections=db.orders.filter(o=>o.status!=='cancelled').reduce((a,o)=>a+o.paid,0)+sum(f.collections)+sum(f.courierSettlements)-sum(f.refundPayments);
+ const refundLiability=db.returns.reduce((a,r)=>a+r.refund,0)-sum(f.refundPayments);
+ const supplierOutstanding=f.supplierBills.reduce((a,b)=>a+b.amount,0)-sum(f.supplierPayments);
+ return {grossOrders:db.orders.reduce((a,o)=>a+(o.status==='cancelled'?0:o.total),0),recognizedSales,returnedValue,productCost,grossContribution,advertising,packaging,otherExpense,courierCosts,estimatedContribution:grossContribution-advertising-packaging-otherExpense-courierCosts,customerOutstanding,courierOutstanding,supplierOutstanding,cashCollections,refundLiability,deliveredOrders,sourceOrders:db.orders.length};
+}

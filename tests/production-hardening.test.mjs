@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';
+const txt=p=>readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
+test('owner authentication and protected mutations are present',()=>{assert.match(txt('src/server/auth.ts'),/timingSafeEqual/);assert.match(txt('src/app/api/commerce/route.ts'),/ownerWrite/);assert.match(txt('src/app/api/storefront/appearance/route.ts'),/ownerWrite/)});
+test('checkout validates delivery quote and uses persistent rate limiter',()=>{assert.match(txt('src/app/api/storefront/checkout/route.ts'),/quoteOrder/);assert.match(txt('src/app/api/storefront/checkout/route.ts'),/limitCheckout/);assert.match(txt('src/components/storefront/StorefrontApp.tsx'),/Final amount payable/)});
+test('production storage enforces InnoDB row lock transaction',()=>{assert.match(txt('src/server/mysql-doc.ts'),/FOR UPDATE/);assert.match(txt('src/server/mysql-doc.ts'),/beginTransaction/);assert.ok(existsSync(new URL('../sql/001_documents.sql',import.meta.url)))});
+test('public theme override is disabled under production build',()=>assert.match(txt('src/components/storefront/StorefrontApp.tsx'),/process.env.NODE_ENV==='production'\?null/));
+test('quoted order amount must be validated within commerce transaction',()=>{const engine=txt('src/commerce/engine.ts');assert.match(engine,/expectedTotal/);assert.match(txt('src/app/api/storefront/checkout/route.ts'),/deliveryCharge\(division\)/)});

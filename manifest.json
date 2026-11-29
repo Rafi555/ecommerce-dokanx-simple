@@ -1,0 +1,92 @@
+{
+  "name": "Zymerce Simple Milestone 2",
+  "fromVersion": "1.0.0-m1",
+  "toVersion": "1.0.0-m2",
+  "files": [
+    {
+      "path": ".env.example",
+      "baseSha256": "e0d7dc34ae551d631fa46b40cb588e44b3c2c36a88d84944a34bd3146e8090e9",
+      "newSha256": "1e456a6bf50edef8cc0a2f92df8ab2ddeba904a1f755fd4f0b4347cbc75df44c"
+    },
+    {
+      "path": ".gitignore",
+      "baseSha256": "919be0aa38f233e783285a8a9d242406c6fcd7f0135a9510ffba3aff3620e2f6",
+      "newSha256": "37e7ac77655dfb1f7917b0e924e8f89cacc77f98f4da91cfe02cf6452cfc6af9"
+    },
+    {
+      "path": "README.md",
+      "baseSha256": "5aec80493f42bd72c88abbe3c40b65418f4c85f68a8c6b9277310b0d9ca5d8c7",
+      "newSha256": "c390cb30759a88fb798fbc061e8de83fa9228f1fd9ed4de8a75c1b6626ef485d"
+    },
+    {
+      "path": "docs/MILESTONE_2.md",
+      "baseSha256": null,
+      "newSha256": "b841e59b47533db0ad6232b3ce5e032f3602f2bb43bbe7c07348e6e48e39669b"
+    },
+    {
+      "path": "docs/PATCH_POLICY.md",
+      "baseSha256": "5d95d6bfb3aed495244045937726fa1789c027adf0c6c16150e49b3a6c9a5667",
+      "newSha256": "c8eb87320119d53efe287726b9ccf161d63cab489abf9fdd8e3794d2be22cab0"
+    },
+    {
+      "path": "package.json",
+      "baseSha256": "f79c854933664767484c02e64ffb2d6b5a21c45c13a318bac51f820cb00b9c22",
+      "newSha256": "b8dc51f66630af0860f4ad49989bbde550bedf1041a223e6c1fe5d6d99f927c5"
+    },
+    {
+      "path": "src/app/api/commerce/route.ts",
+      "baseSha256": null,
+      "newSha256": "a76af43a989f80ba6a9db243cb6b5c4f13847aa21402d14ead22929fd5866c09"
+    },
+    {
+      "path": "src/app/globals.css",
+      "baseSha256": "fdd93bac0a841c7463aa5f738df5f218bb504e80025144d54fe688f92b2469f7",
+      "newSha256": "52019991228443f2a66418892122d046b3f03cdb81188ab0e0c876faa0301f99"
+    },
+    {
+      "path": "src/commerce/engine.ts",
+      "baseSha256": null,
+      "newSha256": "10c15afdf85c08b08b9197b766693eca208c39aac59c83abfbfd6e07c2c22878"
+    },
+    {
+      "path": "src/commerce/model.ts",
+      "baseSha256": null,
+      "newSha256": "be351aacfbdfec48f0d4fc4cf59cc511a453430e998919655077cc2344c593eb"
+    },
+    {
+      "path": "src/commerce/seed.ts",
+      "baseSha256": null,
+      "newSha256": "1c51ef9d7c4132e944755c23506108eb5a38d1e8a87210a18faa681639062ff6"
+    },
+    {
+      "path": "src/commerce/storage.ts",
+      "baseSha256": null,
+      "newSha256": "5a99bc8c47b6289fba638f654ac54f79396a33a9c0714aacabe34a289f3aa214"
+    },
+    {
+      "path": "src/components/AdminApp.tsx",
+      "baseSha256": "1a2ffb103f1b091072c5db3c745c6e58ed1572cda8dda7d5dcd85e483fcf5f5b",
+      "newSha256": "7f7d72bc672527bac2bc7842fc389ee54f2b90a4369c289af31df2316a9c06c4"
+    },
+    {
+      "path": "src/components/commerce/CommerceScreens.tsx",
+      "baseSha256": null,
+      "newSha256": "c2376c23b2190a8b3c0d412de18655621cd4fb3d46cce2a908038416835dac5f"
+    },
+    {
+      "path": "tests/commerce-domain.test.mjs",
+      "baseSha256": null,
+      "newSha256": "1ac6d160ecaf644fd206f43a38a2d0b4a67cc03957e27a1d92b946827dc6f9c8"
+    },
+    {
+      "path": "tests/commerce-engine.test.mjs",
+      "baseSha256": null,
+      "newSha256": "2f7bf1021d289b354a21736b2d42a158c6c3f08a08e0eba83f0c365809250441"
+    },
+    {
+      "path": "tests/commerce-storage.test.mjs",
+      "baseSha256": null,
+      "newSha256": "ab7a4e316440119a93bc2f9b0e443793218e59c4cb018d4f08343f640000a760"
+    }
+  ]
+}

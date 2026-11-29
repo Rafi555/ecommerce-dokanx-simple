@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+!.env.example
+data/
+*.tsbuildinfo
+.DS_Store
+
+# Local JSON data
+/data/commerce.json
+/data/commerce.json.lock/
+/data/*.tmp
+# All runtime provider state and private secrets must remain local
+.env.local
+.env.*.local

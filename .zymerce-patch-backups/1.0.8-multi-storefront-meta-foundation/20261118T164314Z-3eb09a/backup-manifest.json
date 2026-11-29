@@ -1,0 +1,81 @@
+{
+  "patch_version": "1.0.8-multi-storefront-meta-foundation",
+  "files": {
+    "src/app/admin/storefronts/layout.tsx": {
+      "original_sha256": null,
+      "patched_sha256": "964b6ee9ebeb1ac20ee5beca925a328a68cc30053124db5e3a497d51f0e27a2e"
+    },
+    "src/app/admin/storefronts/page.tsx": {
+      "original_sha256": null,
+      "patched_sha256": "aba13ce38a9e67dfc4b2856621df5e8459a99fb62750bc8007750bfb70874b2d"
+    },
+    "src/app/api/commerce/route.ts": {
+      "original_sha256": "e839e97d124e0ce1fe669a49fbbfde22a02198eae3e9e42a14442041151a5787",
+      "patched_sha256": "79226ae6bb7b6163bd61ab3120334da915fc0878877400c47f6595cfe76341d2"
+    },
+    "src/app/api/storefront/checkout/route.ts": {
+      "original_sha256": "a2599a16bf48bf4d30cd660fb6bbbb6670826d6d8013e351a59b791905a7b1e9",
+      "patched_sha256": "597184a243f9cfd8b6bd3af767f0c33af7d02609f27f1de6d993735cd8a56b87"
+    },
+    "src/app/api/storefront/tracking-public/route.ts": {
+      "original_sha256": null,
+      "patched_sha256": "019c44550df06e895bc59d17d7f4a86914c34be27b00b032abba345866de6e2e"
+    },
+    "src/app/api/storefronts/route.ts": {
+      "original_sha256": null,
+      "patched_sha256": "337ea789a19ffc90aad71095ccb571c351c2f9d6a7f1191b20776be581d881a2"
+    },
+    "src/app/api/storefronts/tracking/events/route.ts": {
+      "original_sha256": null,
+      "patched_sha256": "06981ec8ef67f50a1bf80529ad3ea007733d94e6001bb6188eeb7739e0c3f5bd"
+    },
+    "src/app/api/storefronts/tracking/route.ts": {
+      "original_sha256": null,
+      "patched_sha256": "ca50a26b99c680db270280551bc860b27bf47d3856a6af70077b109861bd4815"
+    },
+    "src/app/api/storefronts/tracking/verify/route.ts": {
+      "original_sha256": null,
+      "patched_sha256": "f836cfdf84e4c9d0b57064b65f487453facfe357c1b3ad5a9e43175c26bcee26"
+    },
+    "src/commerce/engine.ts": {
+      "original_sha256": "810969ae9511459908154aba3b1b3de477cde449733da1e63cd90fb7a485110f",
+      "patched_sha256": "5b36b608a417094df2316841ff8060d2edde1cb9d666396df0030791c59ac51e"
+    },
+    "src/commerce/model.ts": {
+      "original_sha256": "46b3794c42bde68a1888315bd0017a9b4bfbde98422886b073238f049f3f4fef",
+      "patched_sha256": "a6b68853caf66d8a8c4ba654db56fc4e7bf3d46ff1c696406bf0aeebaad0d3e1"
+    },
+    "src/components/AdminApp.tsx": {
+      "original_sha256": "cfc3d0126bb675d54b969b97a9df9e8d9f8dbc5d7d300aad64a5c145fca8d092",
+      "patched_sha256": "db9c392bed4474775540e227ad190adb3e8761e3d2ce67deef9f5b2c8979a02d"
+    },
+    "src/components/storefront/StorefrontApp.tsx": {
+      "original_sha256": "a23a784aa11c168da55db7c4677ab8d7c584a57824647d8fbab80ad2597b66e2",
+      "patched_sha256": "d9cbb613033fc3b24aa171f816aff18844578550d427c9bf2d143bcc33cf9710"
+    },
+    "src/components/storefront/StorefrontManager.tsx": {
+      "original_sha256": null,
+      "patched_sha256": "61145adf2647e7eee470711fce5d3363e996762dc7f001c391c18a793e7f25c5"
+    },
+    "src/components/storefront/storefront-manager.css": {
+      "original_sha256": null,
+      "patched_sha256": "c8b6df9d1b70f67e4182639188ee37dd6b9141846154c3c1489c9ee4343962ce"
+    },
+    "src/server/meta-capi.ts": {
+      "original_sha256": null,
+      "patched_sha256": "c6f1bbcb2f9046c4b5f06736d4c82bfc243c1a6244cac30634a27ed856898435"
+    },
+    "src/server/storefront-registry.ts": {
+      "original_sha256": null,
+      "patched_sha256": "5fa97bd30ce4dbdfdd0a28688b07de1e01a6d9576ddc46937d5e1757c16097f6"
+    },
+    "src/server/storefront-tracking.ts": {
+      "original_sha256": null,
+      "patched_sha256": "a78a928d59c8dff2e52fca27424b2795d4dd0144a5d67c7845b68be8133f0d49"
+    },
+    "tests/storefront-tracking.test.mjs": {
+      "original_sha256": null,
+      "patched_sha256": "6572ca975514ce697fcd841ccc4c5ed3b8926646d80fe6787644484f9aaadf76"
+    }
+  }
+}

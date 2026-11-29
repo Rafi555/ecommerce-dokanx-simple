@@ -1,0 +1,22 @@
+'use client';
+import {useEffect,useState} from 'react';
+import type {Locale} from '@/lib/types';
+import {bi} from '@/lib/i18n';
+export function SteadfastSettings({locale}:{locale:Locale}){
+ const [base,setBase]=useState('https://portal.packzy.com/api/v1');
+ const [key,setKey]=useState(''),[secret,setSecret]=useState('');
+ const [configured,setConfigured]=useState(false),[hint,setHint]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);const [webhook,setWebhook]=useState<{callbackUrl:string;authToken:string}|null>(null);
+ async function load(){try{const r=await fetch('/api/integrations/steadfast/config',{cache:'no-store'});const data=await r.json();if(!r.ok){setNotice(data.error||'Login required');return}setConfigured(!!data.configured);setBase(data.baseUrl||'https://portal.packzy.com/api/v1');setHint(data.apiKeyHint||'')}catch{setNotice('Unable to load configuration')}}
+ useEffect(()=>{void load()},[]);
+ async function showWebhook(){try{const r=await fetch('/api/integrations/steadfast/config?webhook=1',{cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Unable to load webhook setup');setWebhook({callbackUrl:d.callbackUrl,authToken:d.authToken})}catch(e){setNotice((e as Error).message)}}
+ async function send(method:'PUT'|'POST'|'DELETE'){
+  if(method==='DELETE'&&!window.confirm(bi(locale,'Steadfast সংযোগ মুছে ফেলবেন?','Disconnect Steadfast?')))return;
+  setBusy(true);setNotice('');try{const r=await fetch('/api/integrations/steadfast/config',{method,headers:{'Content-Type':'application/json'},body:method==='PUT'?JSON.stringify({baseUrl:base,apiKey:key,secretKey:secret}):undefined});const data=await r.json();if(!r.ok)throw Error(data.error||'Failed');setNotice(method==='PUT'?bi(locale,'সংযোগ যাচাই ও সংরক্ষণ হয়েছে','Connection verified and saved'):method==='POST'?bi(locale,'সংযোগ সফল','Connection verified'):bi(locale,'সংযোগ বিচ্ছিন্ন','Disconnected'));setKey('');setSecret('');await load()}catch(e){setNotice((e as Error).message)}finally{setBusy(false)}
+ }
+ return <section className="card" style={{padding:18,marginTop:16}}><h3>Steadfast (স্টেডফাস্ট) — {bi(locale,'API সংযোগ','API connection')}</h3><p className="small-muted">{bi(locale,'শুধু তিনটি তথ্য। API টেস্টে কোনো পার্সেল তৈরি হয় না।','Only three fields. Connection test does not create a parcel.')}</p>
+ <div className="form-grid two-fields"><label>Base URL<input value={base} onChange={e=>setBase(e.target.value)} autoComplete="off"/></label><label>API Key<input type="password" value={key} autoComplete="off" onChange={e=>setKey(e.target.value)} placeholder={configured?hint:'Paste API Key'}/></label><label>Secret Key<input type="password" value={secret} autoComplete="off" onChange={e=>setSecret(e.target.value)} placeholder={configured?'Saved (hidden)':'Paste Secret Key'}/></label></div>
+ <div style={{display:'flex',gap:8,flexWrap:'wrap',marginTop:12}}><button type="button" disabled={busy||!key||!secret} onClick={()=>void send('PUT')}>{bi(locale,'পরীক্ষা ও সংরক্ষণ','Test & Save')}</button><button type="button" disabled={busy||!configured} onClick={()=>void send('POST')}>{bi(locale,'সংযোগ পরীক্ষা','Test Connection')}</button><button type="button" disabled={busy||!configured} onClick={()=>void send('DELETE')}>{bi(locale,'সংযোগ বিচ্ছিন্ন','Disconnect')}</button><button type="button" disabled={busy||!configured} onClick={()=>void showWebhook()}>{bi(locale,'ঐচ্ছিক ওয়েবহুক সেটআপ','Optional Webhook Setup')}</button></div>
+ {webhook&&<div style={{marginTop:12,padding:12,border:'1px solid #ddd',borderRadius:8}}><p className="small-muted">{bi(locale,'Steadfast পোর্টালে Callback URL ও Auth Token কপি করুন। এগুলো API কানেকশনের জন্য জরুরি নয়।','Copy Callback URL and Auth Token into the Steadfast webhook settings. These are optional for API connection.')}</p><label>Callback URL<input readOnly value={webhook.callbackUrl}/></label><label>Webhook Auth Token<input readOnly value={webhook.authToken} type="password" onFocus={e=>e.currentTarget.type='text'} onBlur={e=>e.currentTarget.type='password'}/></label></div>}
+ <p aria-live="polite" className="small-muted" style={{marginTop:10}}>{notice|| (configured?bi(locale,'সংযোগ সংরক্ষিত','Connection saved'):bi(locale,'সংযোগ করা হয়নি','Not connected'))}</p>
+ <p className="small-muted">{bi(locale,'কুরিয়ার বুকিং করলে আসল পার্সেল তৈরি হয়; অর্ডারে নিশ্চিত হয়ে ক্লিক করুন।','Dispatch creates a REAL Steadfast parcel; confirm each order before booking.')}</p></section>
+}

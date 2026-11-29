@@ -1,0 +1,8 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {getCommerce} from '@/commerce/storage';
+import {sendMetaPurchase} from '@/server/meta-capi';
+import {ownerWrite,requireOwner} from '@/server/auth';
+export const runtime='nodejs';export const dynamic='force-dynamic';
+function guard(req:NextRequest,write=false){if(process.env.NODE_ENV==='production'){if(write)ownerWrite(req);else requireOwner(req);return}const u=new URL(process.env.PUBLIC_BASE_URL||'http://127.0.0.1:3000');if(process.env.COMMERCE_DEMO_ACCESS!=='enabled'||!['localhost','127.0.0.1'].includes(u.hostname)||req.headers.get('host')!==u.host||(write&&req.headers.get('origin')!==u.origin))throw Error('Local owner only')}
+export async function GET(req:NextRequest){try{guard(req);const all=(await getCommerce()).metaOutbox||[];return NextResponse.json({ok:true,events:all.slice(-100).reverse().map(({id,orderId,storefrontId,pixelId,status,attempts,updatedAt,lastError})=>({id,orderId,storefrontId,pixelId,status,attempts,updatedAt,lastError}))})}catch{return NextResponse.json({ok:false,error:'Unauthorized'}, {status:403})}}
+export async function POST(req:NextRequest){try{guard(req,true);const b=await req.json() as {id?:string};if(!b.id||!/^[a-z0-9_]{12,100}$/.test(b.id))throw Error('Invalid event');const event=(await getCommerce()).metaOutbox?.find(e=>e.id===b.id);if(!event||event.status!=='failed')throw Error('Only explicitly failed events may be retried');return NextResponse.json({ok:true,result:await sendMetaPurchase(b.id)})}catch(e){return NextResponse.json({ok:false,error:e instanceof Error?e.message:'Retry failed'},{status:400})}}

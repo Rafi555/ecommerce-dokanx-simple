@@ -1,0 +1,13 @@
+{
+  "patch_version": "1.0.2-m5-orders-v3-typecheck",
+  "files": {
+    "src/commerce/engine.ts": {
+      "original_sha256": "b0fa3e7e3810fb7f19c30182e46ef82cccf15f61c1d4414179b1d06f3d1e2be3",
+      "patched_sha256": "c86376ef02d88cf4708a2e55f73a5bb317bde2b6892cf317f595156d4e720ebe"
+    },
+    "src/integrations/courier.ts": {
+      "original_sha256": "487553c162727380b6ad67e59be7294cc92aaec89ea5c87b9db0f5fb2a83cb63",
+      "patched_sha256": "3bdfbdb4e0ea44994d8700d796e78055bb71aba618b7530c511b9da0aa35ffec"
+    }
+  }
+}

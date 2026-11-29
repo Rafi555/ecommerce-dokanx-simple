@@ -1,0 +1,9 @@
+{
+  "patch_version": "1.0.5-m5-orders-v3-typescript-guard",
+  "files": {
+    "src/components/commerce/OrdersV3.tsx": {
+      "original_sha256": "6f308cdddf90f1cb48dc99bdf96e25afa1074bd9f359136639714891cd33e083",
+      "patched_sha256": "c45a5df22c25e54d6f802c58a58ec248ecd8652387fceb20832d687b8a910cb3"
+    }
+  }
+}

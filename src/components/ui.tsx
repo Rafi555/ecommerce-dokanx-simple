@@ -1,0 +1,11 @@
+'use client';
+import type {ReactNode} from 'react';
+import {X, Info, AlertTriangle, CheckCircle2} from 'lucide-react';
+export function Card({children,className='',title,action}:{children:ReactNode;className?:string;title?:ReactNode;action?:ReactNode}){return <section className={'card '+className}>{title&&<div className="card-heading"><h3>{title}</h3>{action}</div>}{children}</section>}
+export function Tag({children,tone='neutral'}:{children:ReactNode;tone?:'neutral'|'green'|'red'|'amber'|'blue'|'purple'}){return <span className={'tag '+tone}>{children}</span>}
+export function Button({children,onClick,kind='primary',type='button',disabled=false}:{children:ReactNode;onClick?:()=>void;kind?:'primary'|'light'|'danger'|'outline'|'text';type?:'button'|'submit';disabled?:boolean}){return <button className={'btn '+kind} type={type} disabled={disabled} onClick={onClick}>{children}</button>}
+export function Modal({title,onClose,children,wide=false}:{title:string;onClose:()=>void;children:ReactNode;wide?:boolean}){return <div className="modal-shade" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}><section className={'modal '+(wide?'wide':'')} role="dialog" aria-modal="true" aria-label={title}><div className="modal-head"><h2>{title}</h2><button className="icon-button" onClick={onClose} aria-label="Close"><X size={20}/></button></div><div className="modal-body">{children}</div></section></div>}
+export function Field({label,children,hint}:{label:string;children:ReactNode;hint?:string}){return <label className="field"><span className="field-label">{label}</span>{children}{hint&&<span className="hint">{hint}</span>}</label>}
+export function Empty({label='এখানে এখনো কোনো তথ্য নেই'}:{label?:string}){return <div className="empty-state"><Info size={28}/><span>{label}</span></div>}
+export function Toast({text,onClose,tone='ok'}:{text:string;onClose:()=>void;tone?:'ok'|'warn'}){return <div role="status" className={'toast '+tone}>{tone==='ok'?<CheckCircle2 size={18}/>:<AlertTriangle size={18}/>}<span>{text}</span><button onClick={onClose}><X size={15}/></button></div>}
+export function Guide({children}:{children:ReactNode}){return <div className="guide"><Info size={17}/><span>{children}</span></div>}

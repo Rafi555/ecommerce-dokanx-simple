@@ -1,0 +1,21 @@
+{
+  "patch_version": "1.0.3-m5-orders-v3-manual-status",
+  "files": {
+    "src/commerce/engine.ts": {
+      "original_sha256": "c86376ef02d88cf4708a2e55f73a5bb317bde2b6892cf317f595156d4e720ebe",
+      "patched_sha256": "0117204ff8ede00c6c4d3d8b96931c4e86f2983990d2151c4fc0b94058ec65db"
+    },
+    "src/components/commerce/OrdersV3.tsx": {
+      "original_sha256": "35c887dd59617e8840998e216945c947181f6185a433780dcb9ad3d399f17bd4",
+      "patched_sha256": "46b7d83f2df73c7e0f3c2408ae5337219feed06607cd5bc6bd445e1e491240b4"
+    },
+    "src/components/commerce/orders-v3.css": {
+      "original_sha256": "e34d8de82fd32f688d7e32301797b5839b5b38a74d2bee9edd031d01fbebb06f",
+      "patched_sha256": "6e4c862d62d7a790e82a1e4a681dcdd0f06a606d8d7adedc7c4c4cca7e54a48c"
+    },
+    "tests/commerce-domain.test.mjs": {
+      "original_sha256": "1ac6d160ecaf644fd206f43a38a2d0b4a67cc03957e27a1d92b946827dc6f9c8",
+      "patched_sha256": "5bdda43ea1dd6ce084805de6dda94e88ed4cb1c4b6939a7ee8ebe4e7d0fd35d5"
+    }
+  }
+}

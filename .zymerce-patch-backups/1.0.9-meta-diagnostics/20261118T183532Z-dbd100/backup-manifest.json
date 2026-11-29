@@ -1,0 +1,9 @@
+{
+  "patch_version": "1.0.9-meta-diagnostics",
+  "files": {
+    "src/app/api/storefronts/tracking/verify/route.ts": {
+      "original_sha256": "f836cfdf84e4c9d0b57064b65f487453facfe357c1b3ad5a9e43175c26bcee26",
+      "patched_sha256": "500dca9795f0dd409158f75a15230620b4a820cd9df4d3823f74ba4146195043"
+    }
+  }
+}

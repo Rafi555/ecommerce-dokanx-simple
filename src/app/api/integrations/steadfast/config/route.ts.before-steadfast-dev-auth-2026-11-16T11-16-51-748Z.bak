@@ -1,0 +1,23 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {requireOwner,ownerWrite} from '@/server/auth';
+import {getSteadfastSettings,saveSteadfastSettings,steadfastStatus,clearSteadfastSettings,validBase} from '@/server/steadfast-config';
+import {requestJson,IntegrationError} from '@/integrations/core';
+export const runtime='nodejs';export const dynamic='force-dynamic';
+const reply=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{'Cache-Control':'no-store'}});
+const error=(e:unknown)=>reply({ok:false,error:e instanceof Error?e.message:'Configuration request failed'},(e as {status?:number})?.status||500);
+export async function GET(req:NextRequest){try{requireOwner(req);const status=await steadfastStatus();if(req.nextUrl.searchParams.get('webhook')==='1'){const c=await getSteadfastSettings();return reply({ok:true,callbackUrl:(process.env.PUBLIC_BASE_URL||req.nextUrl.origin)+'/api/webhooks/steadfast',authToken:c.webhookToken});}return reply({ok:true,...status})}catch(e){return error(e)}}
+/** Validates saved provider credentials with a READ-ONLY API call. Never books a parcel. */
+async function check(baseUrl:string,apiKey:string,secretKey:string){
+ validBase(baseUrl);
+ const data=await requestJson('https://portal.packzy.com/api/v1/get_balance',{headers:{'Api-Key':apiKey,'Secret-Key':secretKey,Accept:'application/json'}}) as {response?:unknown};
+ if(!data||!['string','number'].includes(typeof data.response)||!Number.isFinite(Number(data.response)))throw new IntegrationError('Steadfast did not confirm credentials through get_balance',502);
+ return data;
+}
+export async function PUT(req:NextRequest){try{ownerWrite(req);if(Number(req.headers.get('content-length')||0)>4096)throw new IntegrationError('Request too large',413);
+ const input=await req.json();const baseUrl=String(input.baseUrl||''),apiKey=String(input.apiKey||''),secretKey=String(input.secretKey||'');
+ // Validate credentials before committing them; avoid claiming setup success on a 401.
+ await check(baseUrl,apiKey,secretKey);await saveSteadfastSettings(baseUrl,apiKey,secretKey);
+ return reply({ok:true,...await steadfastStatus(),verified:true});
+ }catch(e){return error(e)}}
+export async function POST(req:NextRequest){try{ownerWrite(req);const config=await getSteadfastSettings();const result=await check(config.baseUrl,config.apiKey,config.secretKey);return reply({ok:true,verified:true,balanceAvailable:!!result})}catch(e){return error(e)}}
+export async function DELETE(req:NextRequest){try{ownerWrite(req);await clearSteadfastSettings();return reply({ok:true,configured:false})}catch(e){return error(e)}}

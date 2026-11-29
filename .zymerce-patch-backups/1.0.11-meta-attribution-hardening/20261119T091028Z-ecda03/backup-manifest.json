@@ -1,0 +1,45 @@
+{
+  "patch_version": "1.0.11-meta-attribution-hardening",
+  "files": {
+    "src/app/api/storefront/checkout/route.ts": {
+      "original_sha256": "597184a243f9cfd8b6bd3af767f0c33af7d02609f27f1de6d993735cd8a56b87",
+      "patched_sha256": "934bedf2aa635d5f0ee9a89a9605c2b2db86ef0f0924cb82eeceb7573c824970"
+    },
+    "src/app/api/storefronts/tracking/events/route.ts": {
+      "original_sha256": "06981ec8ef67f50a1bf80529ad3ea007733d94e6001bb6188eeb7739e0c3f5bd",
+      "patched_sha256": "60ca5601cfe1db751fb335221e37ee3ce04f6af2f364fc2fa7fbebe56bda4c95"
+    },
+    "src/commerce/engine.ts": {
+      "original_sha256": "5b36b608a417094df2316841ff8060d2edde1cb9d666396df0030791c59ac51e",
+      "patched_sha256": "bb824fe5cff17e7b0f89fbb229f3f2fc11d36c1702e705a8568edc01c8f2fa03"
+    },
+    "src/commerce/model.ts": {
+      "original_sha256": "a6b68853caf66d8a8c4ba654db56fc4e7bf3d46ff1c696406bf0aeebaad0d3e1",
+      "patched_sha256": "ccecbbf3620e73f6c31200a39daa2427a2be56af1cadf529f6601df9d5a5faa7"
+    },
+    "src/components/storefront/StorefrontApp.tsx": {
+      "original_sha256": "d9cbb613033fc3b24aa171f816aff18844578550d427c9bf2d143bcc33cf9710",
+      "patched_sha256": "472fcc6e3566e5bf740b6669147aa47741735eb3edc7d8da72bebab5301fe0ff"
+    },
+    "src/components/storefront/StorefrontManager.tsx": {
+      "original_sha256": "09d60dbb872c90c807866e75100ce88d55e07d1a0ff8bc8a08ad490dbc06d189",
+      "patched_sha256": "104b14c86652e69e62655623f213a45fb32b0331ed79ece602e03d72a5680f55"
+    },
+    "src/server/meta-capi.ts": {
+      "original_sha256": "c6f1bbcb2f9046c4b5f06736d4c82bfc243c1a6244cac30634a27ed856898435",
+      "patched_sha256": "cf5174523ff0aeb583a8f9cced93e786de41d6ae5d482ff954129365932c5722"
+    },
+    "src/server/meta-client-ip.ts": {
+      "original_sha256": null,
+      "patched_sha256": "dfa0358b15c392b03c471b7c1fa6e6dd0e254043efb884a79b682f98863e47c0"
+    },
+    "src/storefront/meta-attribution.ts": {
+      "original_sha256": null,
+      "patched_sha256": "eb755ed8e08049e4fa14054450f21e702a5d40214f53a5bffd6b391b344c801b"
+    },
+    "tests/meta-attribution-hardening.test.mjs": {
+      "original_sha256": null,
+      "patched_sha256": "1ba6520c192043b1bbcd79423eb174c39c60fc939266d03698330f26e4853d3e"
+    }
+  }
+}
